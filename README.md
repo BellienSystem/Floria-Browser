@@ -2,10 +2,12 @@
   <img src="media/floria.png" width="82" alt="">
   <h1>Floria Browser</h1>
   <p>Браузер для Windows и Linux, который запоминает открытые вкладки и помогает собрать их в наборы для работы, учёбы и игр.</p>
-  <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe"><img src="https://img.shields.io/badge/Windows_x64-1.0-65dbff?style=for-the-badge&labelColor=10263b" alt="Скачать для Windows"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz"><img src="https://img.shields.io/badge/Ubuntu_x64-1.0-91ead3?style=for-the-badge&labelColor=10263b" alt="Скачать архив для Ubuntu"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.3/floria-bin-1.0-3-x86_64.pkg.tar.zst"><img src="https://img.shields.io/badge/Arch_Linux-1.0-1793d1?style=for-the-badge&labelColor=10263b" alt="Пакет для Arch Linux"></a></p>
-  <p><b>Floria 1.0 · сборка 3</b>　·　Русский интерфейс</p>
+  <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe"><img src="https://img.shields.io/badge/Windows_x64-1.0-65dbff?style=for-the-badge&labelColor=10263b" alt="Скачать для Windows"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz"><img src="https://img.shields.io/badge/Ubuntu_x64-1.0-91ead3?style=for-the-badge&labelColor=10263b" alt="Скачать архив для Ubuntu"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.4/floria-bin-1.0-4-x86_64.pkg.tar.zst"><img src="https://img.shields.io/badge/Arch_Linux-1.0-1793d1?style=for-the-badge&labelColor=10263b" alt="Пакет для Arch Linux"></a></p>
+  <p><b>Floria 1.0 · сборка 4</b>　·　Русский интерфейс</p>
   <p><a href="#start">Установка</a>　·　<a href="#features">Возможности</a>　·　<a href="#shortcuts">Клавиши</a>　·　<a href="#updates">Обновления</a>　·　<a href="https://github.com/BellienSystem/Floria-Browser/issues">Сообщить об ошибке</a></p>
 </div>
+
+> При первом обычном запуске после загрузки системы Floria открывает [brokkeccdev](https://t.me/brokkeccdev) и [Brokkecc](https://t.me/Brokkecc). Чтобы отключить это, снимите флажок «Открывать каналы Brokke при первом запуске после включения ПК» в настройках Floria.
 
 ![Стартовая страница Floria с темой Сумерки](media/home.png)
 
@@ -26,13 +28,13 @@ cd Floria
 
 ## Arch Linux x86_64
 
-[Скачать пакет для pacman](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.3/floria-bin-1.0-3-x86_64.pkg.tar.zst) · [Контрольные суммы](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.3/SHA256SUMS-Arch.txt) · [PKGBUILD](arch/PKGBUILD)
+[Скачать пакет для pacman](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.4/floria-bin-1.0-4-x86_64.pkg.tar.zst) · [Контрольные суммы](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.4/SHA256SUMS-Arch.txt) · [PKGBUILD](arch/PKGBUILD)
 
 Сохраните пакет и файл контрольных сумм в одну папку. Выполните в ней команды ниже.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS-Arch.txt
-sudo pacman -U ./floria-bin-1.0-3-x86_64.pkg.tar.zst
+sudo pacman -U ./floria-bin-1.0-4-x86_64.pkg.tar.zst
 floria
 ```
 
@@ -40,7 +42,7 @@ floria
 
 ## Windows x64
 
-> **Уже установлена предыдущая сборка 1.0?** Проверка в настройках сравнивает только номера версий. Закройте браузер и запустите [новый установщик](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe) поверх прежней установки в той же папке. Профиль Gecko хранится отдельно.
+> **Уже установлена предыдущая сборка 1.0?** Сборки 1–3 обновляются вручную. Начиная со сборки 4 проверка учитывает и номер сборки. Закройте браузер и запустите [новый установщик](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe) поверх прежней установки в той же папке. Профиль Gecko хранится отдельно.
 
 1. [Скачайте FloriaSetup.exe](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe). Установщик весит около 4,8 МиБ. Для загрузки движка с сервера Mozilla понадобится ещё около 94 МиБ трафика.
 2. Закройте запущенную Floria. Выберите папку установки и при желании добавьте ярлык на рабочий стол. Выбор браузера по умолчанию подтверждается в параметрах Windows.
