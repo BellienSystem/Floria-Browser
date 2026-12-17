@@ -1,0 +1,64 @@
+name: Arch Linux x86_64
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/arch.yml', 'arch/PKGBUILD']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify on Arch
+        run: |
+          mkdir -p output
+          docker run --rm -v "$PWD/arch:/input:ro" -v "$PWD/output:/output" archlinux:base-devel bash -euc '
+            pacman -Syu --noconfirm --needed desktop-file-utils ttf-dejavu python
+            useradd -m builder
+            cd /home/builder
+            install -o builder -m644 /input/PKGBUILD .
+            source ./PKGBUILD
+            pacman -S --noconfirm --needed "${depends[@]}"
+            runuser -u builder -- makepkg --clean --noconfirm
+            runuser -u builder -- makepkg --printsrcinfo > .SRCINFO
+            pacman -U --noconfirm ./*.pkg.tar.zst
+            pacman -Qk floria-bin
+            desktop-file-validate /usr/share/applications/floria.desktop
+            LD_LIBRARY_PATH=/opt/floria/runtime ldd /opt/floria/runtime/libxul.so > deps.txt
+            if grep "not found" deps.txt; then exit 1; fi
+            echo "<h1>Floria</h1>" > page.html
+            runuser -u builder -- timeout 90 floria --headless --screenshot /home/builder/page.png file:///home/builder/page.html
+            test -s page.png
+            test -s .config/floria/profile/prefs.js
+            pacman -R --noconfirm floria-bin
+            test ! -e /opt/floria
+            test -s .config/floria/profile/prefs.js
+            cp ./*.pkg.tar.zst /output/
+            tar czf /output/floria-bin-arch-recipe.tar.gz PKGBUILD .SRCINFO
+            cd /output
+            sha256sum *.pkg.tar.zst *.tar.gz > SHA256SUMS-Arch.txt
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch
+          path: output/
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: arch
+      - name: Attach verified package to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS-Arch.txt
+          gh release upload v1.0-build.3 --repo "$GITHUB_REPOSITORY" *.pkg.tar.zst floria-bin-arch-recipe.tar.gz SHA256SUMS-Arch.txt
+
