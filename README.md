@@ -1,20 +1,34 @@
 <div align="center">
   <img src="media/floria.png" width="82" alt="">
   <h1>Floria Browser</h1>
-  <p>Браузер для Windows, который запоминает открытые вкладки и помогает собрать их в наборы для работы, учёбы и игр.</p>
-  <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe"><img src="https://img.shields.io/badge/Скачать_Floria-1.0-65dbff?style=for-the-badge&labelColor=10263b" alt="Скачать Floria 1.0"></a></p>
-  <p><b>Windows x64</b>　·　Стабильный выпуск 1.0 · сборка 2　·　Русский интерфейс</p>
+  <p>Браузер для Windows и Linux, который запоминает открытые вкладки и помогает собрать их в наборы для работы, учёбы и игр.</p>
+  <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe"><img src="https://img.shields.io/badge/Windows_x64-1.0-65dbff?style=for-the-badge&labelColor=10263b" alt="Скачать для Windows"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz"><img src="https://img.shields.io/badge/Linux_x86__64-1.0-91ead3?style=for-the-badge&labelColor=10263b" alt="Скачать для Linux"></a></p>
+  <p><b>Floria 1.0 · сборка 3</b>　·　Русский интерфейс</p>
   <p><a href="#start">Установка</a>　·　<a href="#features">Возможности</a>　·　<a href="#shortcuts">Клавиши</a>　·　<a href="#updates">Обновления</a>　·　<a href="https://github.com/BellienSystem/Floria-Browser/issues">Сообщить об ошибке</a></p>
 </div>
 
 ![Стартовая страница Floria с темой Сумерки](media/home.png)
 
 <a id="start"></a>
-## Первое знакомство
+## Linux x86_64 · предварительная поддержка
 
-> **Уже установлена первая сборка 1.0?** Проверка в настройках сравнивает только номера версий. Закройте браузер и запустите [новый установщик](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe) поверх прежней установки в той же папке. Профиль Gecko хранится отдельно.
+[Скачайте архив](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz) и откройте терминал в папке загрузки. Нужна система с glibc и GTK 3.
 
-1. [Скачайте FloriaSetup.exe](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe). Установщик весит около 4,6 МиБ. Для загрузки движка с сервера Mozilla понадобится ещё около 94 МиБ трафика.
+```sh
+tar -xf Floria-Linux-x86_64.tar.xz
+cd Floria
+./floria
+```
+
+Команда `./install.sh` добавляет браузер в меню приложений текущего пользователя. Запускайте без sudo. Профиль хранится в `~/.config/floria/profile`, приложение в `~/.local/share/floria`. Поддерживаются переменные XDG_CONFIG_HOME и XDG_DATA_HOME.
+
+При обновлении закройте Floria, распакуйте свежий архив в новую папку и повторите установку. После проверки можно удалить предыдущий каталог сборки. [Проверка пакета на Ubuntu](https://github.com/BellienSystem/Floria-Browser/actions/workflows/linux.yml).
+
+## Windows x64
+
+> **Уже установлена предыдущая сборка 1.0?** Проверка в настройках сравнивает только номера версий. Закройте браузер и запустите [новый установщик](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe) поверх прежней установки в той же папке. Профиль Gecko хранится отдельно.
+
+1. [Скачайте FloriaSetup.exe](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe). Установщик весит около 4,8 МиБ. Для загрузки движка с сервера Mozilla понадобится ещё около 94 МиБ трафика.
 2. Закройте запущенную Floria. Выберите папку установки и при желании добавьте ярлык на рабочий стол. Выбор браузера по умолчанию подтверждается в параметрах Windows.
 3. Откройте **Настройки → Импорт данных**. Мастер покажет доступные браузеры и типы данных.
 
