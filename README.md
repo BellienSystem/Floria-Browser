@@ -2,7 +2,7 @@
   <img src="media/floria.png" width="82" alt="">
   <h1>Floria Browser</h1>
   <p>Браузер для Windows и Linux, который запоминает открытые вкладки и помогает собрать их в наборы для работы, учёбы и игр.</p>
-  <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe"><img src="https://img.shields.io/badge/Windows_x64-1.0-65dbff?style=for-the-badge&labelColor=10263b" alt="Скачать для Windows"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz"><img src="https://img.shields.io/badge/Linux_x86__64-1.0-91ead3?style=for-the-badge&labelColor=10263b" alt="Скачать для Linux"></a></p>
+  <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe"><img src="https://img.shields.io/badge/Windows_x64-1.0-65dbff?style=for-the-badge&labelColor=10263b" alt="Скачать для Windows"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz"><img src="https://img.shields.io/badge/Ubuntu_x64-1.0-91ead3?style=for-the-badge&labelColor=10263b" alt="Скачать архив для Ubuntu"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.3/floria-bin-1.0-3-x86_64.pkg.tar.zst"><img src="https://img.shields.io/badge/Arch_Linux-1.0-1793d1?style=for-the-badge&labelColor=10263b" alt="Пакет для Arch Linux"></a></p>
   <p><b>Floria 1.0 · сборка 3</b>　·　Русский интерфейс</p>
   <p><a href="#start">Установка</a>　·　<a href="#features">Возможности</a>　·　<a href="#shortcuts">Клавиши</a>　·　<a href="#updates">Обновления</a>　·　<a href="https://github.com/BellienSystem/Floria-Browser/issues">Сообщить об ошибке</a></p>
 </div>
@@ -10,7 +10,7 @@
 ![Стартовая страница Floria с темой Сумерки](media/home.png)
 
 <a id="start"></a>
-## Linux x86_64 · предварительная поддержка
+## Ubuntu и другие дистрибутивы Linux x86_64
 
 [Скачайте архив](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz) и откройте терминал в папке загрузки. Нужна система с glibc и GTK 3.
 
@@ -23,6 +23,20 @@ cd Floria
 Команда `./install.sh` добавляет браузер в меню приложений текущего пользователя. Запускайте без sudo. Профиль хранится в `~/.config/floria/profile`, приложение в `~/.local/share/floria`. Поддерживаются переменные XDG_CONFIG_HOME и XDG_DATA_HOME.
 
 При обновлении закройте Floria, распакуйте свежий архив в новую папку и повторите установку. После проверки можно удалить предыдущий каталог сборки. [Проверка пакета на Ubuntu](https://github.com/BellienSystem/Floria-Browser/actions/workflows/linux.yml).
+
+## Arch Linux x86_64
+
+[Скачать пакет для pacman](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.3/floria-bin-1.0-3-x86_64.pkg.tar.zst) · [Контрольные суммы](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.3/SHA256SUMS-Arch.txt) · [PKGBUILD](arch/PKGBUILD)
+
+Сохраните пакет и файл контрольных сумм в одну папку. Выполните в ней команды ниже.
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS-Arch.txt
+sudo pacman -U ./floria-bin-1.0-3-x86_64.pkg.tar.zst
+floria
+```
+
+Пакет распространяется через GitHub Releases. Для обновления скачайте следующий пакет и установите его через `pacman -U`. Для удаления выполните `sudo pacman -R floria-bin`. Профиль остаётся в личном каталоге. Версия из архива Ubuntu и пакет Arch используют один профиль, поэтому перед переходом закройте все окна Floria.
 
 ## Windows x64
 
