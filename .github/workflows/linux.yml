@@ -12,8 +12,8 @@ jobs:
       - name: Проверка пакета и запуск браузера
         run: |
           set -eu
-          curl -fsSL --retry 3 https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.4/Floria-Linux-x86_64.tar.xz -o browser.tar.xz
-          echo '0f21f51ba4e5e315dbfe2053068f053bce64614c7436e80fb3ebf88eb5dff19b  browser.tar.xz' | sha256sum -c
+          curl -fsSL --retry 3 https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.5/Floria-Linux-x86_64.tar.xz -o browser.tar.xz
+          echo '1927c36f9499fad89ed965ab5ffb8a097506e97b24b4a03f1534b8a36272708c  browser.tar.xz' | sha256sum -c
           tar xf browser.tar.xz
           python3 -c 'import ctypes; m=ctypes.CDLL("./Floria/runtime/libfloria_memory.so"); assert 0<=m.memory_load()<=100 and m.tab_action(20,0,1,1,3436,74,0)==1'
           export XDG_DATA_HOME="$RUNNER_TEMP/data" XDG_CONFIG_HOME="$RUNNER_TEMP/config"

@@ -1,6 +1,6 @@
 pkgname=floria-bin
 pkgver=1.0
-pkgrel=4
+pkgrel=5
 pkgdesc='Floria browser with a Russian interface, tab sets and memory controls'
 arch=('x86_64')
 url='https://github.com/BellienSystem/Floria-Browser'
@@ -11,7 +11,7 @@ provides=("floria=$pkgver")
 conflicts=('floria')
 options=('!strip' '!debug')
 source=("floria-$pkgver-$pkgrel-linux-x86_64.tar.xz::$url/releases/download/v$pkgver-build.$pkgrel/Floria-Linux-x86_64.tar.xz")
-sha256sums=('0f21f51ba4e5e315dbfe2053068f053bce64614c7436e80fb3ebf88eb5dff19b')
+sha256sums=('1927c36f9499fad89ed965ab5ffb8a097506e97b24b4a03f1534b8a36272708c')
 
 package() {
     cd Floria

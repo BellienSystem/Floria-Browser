@@ -60,5 +60,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS-Arch.txt
-          gh release upload v1.0-build.4 --repo "$GITHUB_REPOSITORY" *.pkg.tar.zst floria-bin-arch-recipe.tar.gz SHA256SUMS-Arch.txt
+          gh release upload v1.0-build.5 --repo "$GITHUB_REPOSITORY" *.pkg.tar.zst floria-bin-arch-recipe.tar.gz SHA256SUMS-Arch.txt
 
