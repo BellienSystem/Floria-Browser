@@ -3,15 +3,24 @@
   <h1>Floria Browser</h1>
   <p>Браузер для Windows и Linux, который запоминает открытые вкладки и помогает собрать их в наборы для работы, учёбы и игр.</p>
   <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe"><img src="https://img.shields.io/badge/Windows_x64-1.0-65dbff?style=for-the-badge&labelColor=10263b" alt="Скачать для Windows"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz"><img src="https://img.shields.io/badge/Ubuntu_x64-1.0-91ead3?style=for-the-badge&labelColor=10263b" alt="Скачать архив для Ubuntu"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.5/floria-bin-1.0-5-x86_64.pkg.tar.zst"><img src="https://img.shields.io/badge/Arch_Linux-1.0-1793d1?style=for-the-badge&labelColor=10263b" alt="Пакет для Arch Linux"></a></p>
+  <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/download/android-1.0-beta1/Floria-Android.apk"><img src="https://img.shields.io/badge/Android_9+-1.0_Beta_1-70deff?style=for-the-badge&labelColor=10263b" alt="Скачать APK для Android"></a></p>
   <p><b>Floria 1.0 · сборка 5</b>　·　Русский интерфейс</p>
   <p><a href="#start">Установка</a>　·　<a href="#features">Возможности</a>　·　<a href="#shortcuts">Клавиши</a>　·　<a href="#updates">Обновления</a>　·　<a href="https://github.com/BellienSystem/Floria-Browser/issues">Сообщить об ошибке</a></p>
 </div>
 
-> При каждом обычном запуске открывается [Floria Browser](https://t.me/floriabrowser). Для канала есть отдельный переключатель в настройках. При первом обычном запуске после загрузки системы Floria открывает [brokkeccdev](https://t.me/brokkeccdev) и [Brokkecc](https://t.me/Brokkecc). Чтобы отключить это, снимите флажок «Открывать каналы Brokke при первом запуске после включения ПК» в настройках Floria.
+> На ПК при каждом обычном запуске открывается [Floria Browser](https://t.me/floriabrowser). Для канала есть отдельный переключатель в настройках. При первом обычном запуске после загрузки системы Floria открывает [brokkeccdev](https://t.me/brokkeccdev) и [Brokkecc](https://t.me/Brokkecc). Чтобы отключить это, снимите флажок «Открывать каналы Brokke при первом запуске после включения ПК» в настройках Floria.
 
 ![Стартовая страница Floria с темой Сумерки](media/home.png)
 
 <a id="start"></a>
+## Android 9 и новее
+
+[Скачать Floria 1.0 Beta 1 для Android](https://github.com/BellienSystem/Floria-Browser/releases/download/android-1.0-beta1/Floria-Android.apk) · [Описание и SHA-256](https://github.com/BellienSystem/Floria-Browser/releases/tag/android-1.0-beta1)
+
+Откройте APK на телефоне. Для работы нужен Android System WebView. Удерживайте счётчик вкладок, чтобы открыть новую вкладку. Закладки и отправка ссылок доступны в меню ⋮.
+
+В этой сборке сохраняются адреса вкладок. При переключении страницы загружаются заново, поэтому несохранённый текст может потеряться. Запуск на устройстве ещё не проверен. Далее описана версия для ПК.
+
 ## Ubuntu и другие дистрибутивы Linux x86_64
 
 [Скачайте архив](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz) и откройте терминал в папке загрузки. Нужна система с glibc и GTK 3.
