@@ -2,9 +2,9 @@
   <img src="media/floria.png" width="82" alt="">
   <h1>Floria Browser</h1>
   <p>Браузер для Windows и Linux, который запоминает открытые вкладки и помогает собрать их в наборы для работы, учёбы и игр.</p>
-  <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe"><img src="https://img.shields.io/badge/Windows_x64-1.0-65dbff?style=for-the-badge&labelColor=10263b" alt="Скачать для Windows"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz"><img src="https://img.shields.io/badge/Ubuntu_x64-1.0-91ead3?style=for-the-badge&labelColor=10263b" alt="Скачать архив для Ubuntu"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.6/floria-bin-1.0-6-x86_64.pkg.tar.zst"><img src="https://img.shields.io/badge/Arch_Linux-1.0-1793d1?style=for-the-badge&labelColor=10263b" alt="Пакет для Arch Linux"></a></p>
+  <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/FloriaSetup.exe"><img src="https://img.shields.io/badge/Windows_x64-1.1-65dbff?style=for-the-badge&labelColor=10263b" alt="Скачать для Windows"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-Linux-x86_64.tar.xz"><img src="https://img.shields.io/badge/Ubuntu_x64-1.1-91ead3?style=for-the-badge&labelColor=10263b" alt="Скачать архив для Ubuntu"></a> <a href="https://github.com/BellienSystem/Floria-Browser/releases/download/v1.1-build.1/floria-bin-1.1-1-x86_64.pkg.tar.zst"><img src="https://img.shields.io/badge/Arch_Linux-1.1-1793d1?style=for-the-badge&labelColor=10263b" alt="Пакет для Arch Linux"></a></p>
   <p><a href="https://github.com/BellienSystem/Floria-Browser/releases/download/android-1.0-beta7/Floria-Android.apk"><img src="https://img.shields.io/badge/Android_9+-1.0_Beta_7-70deff?style=for-the-badge&labelColor=10263b" alt="Скачать APK для Android"></a></p>
-  <p><b>Floria 1.0 · сборка 6</b>　·　Русский интерфейс</p>
+  <p><b>Floria 1.1</b>　·　Русский интерфейс</p>
   <p><a href="#start">Установка</a>　·　<a href="#features">Возможности</a>　·　<a href="#shortcuts">Клавиши</a>　·　<a href="#updates">Обновления</a>　·　<a href="https://github.com/BellienSystem/Floria-Browser/issues">Сообщить об ошибке</a></p>
 </div>
 
@@ -20,6 +20,19 @@
 Откройте APK на телефоне. Для работы нужен Android System WebView. Удерживайте счётчик вкладок, чтобы открыть новую вкладку. В меню ⋮ доступны загрузки, история, AdBlock и поиск по странице. В настройках можно выбрать цвет, стиль часов и обои.
 
 Для скачивания файлов нужна прямая HTTP(S)-ссылка без авторизации через cookie. Вкладки можно просматривать в виде карточек и возвращать последнюю закрытую страницу. При переключении открытые страницы остаются в памяти до выгрузки или завершения процесса. Для приватного просмотра выберите «Инкогнито» в меню. Завершайте сеанс верхней кнопкой. Скачанные файлы остаются на устройстве. Запуск на устройстве ещё не проверен. Далее описана версия для ПК.
+
+## Linux x86_64 · AppImage
+
+[Скачать Floria-x86_64.AppImage](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/Floria-x86_64.AppImage)
+
+В папке загрузки выполните
+
+```sh
+chmod +x Floria-x86_64.AppImage
+./Floria-x86_64.AppImage
+```
+
+Если FUSE недоступен, запустите `./Floria-x86_64.AppImage --appimage-extract-and-run`.
 
 ## Ubuntu и другие дистрибутивы Linux x86_64
 
@@ -37,13 +50,13 @@ cd Floria
 
 ## Arch Linux x86_64
 
-[Скачать пакет для pacman](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.6/floria-bin-1.0-6-x86_64.pkg.tar.zst) · [Контрольные суммы](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.0-build.6/SHA256SUMS-Arch.txt) · [PKGBUILD](arch/PKGBUILD)
+[Скачать пакет для pacman](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.1-build.1/floria-bin-1.1-1-x86_64.pkg.tar.zst) · [Контрольные суммы](https://github.com/BellienSystem/Floria-Browser/releases/download/v1.1-build.1/SHA256SUMS-Arch.txt) · [PKGBUILD](arch/PKGBUILD)
 
 Сохраните пакет и файл контрольных сумм в одну папку. Выполните в ней команды ниже.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS-Arch.txt
-sudo pacman -U ./floria-bin-1.0-6-x86_64.pkg.tar.zst
+sudo pacman -U ./floria-bin-1.1-1-x86_64.pkg.tar.zst
 floria
 ```
 
@@ -61,10 +74,10 @@ floria
 
 Для облегчённого установщика нужна 64-разрядная Windows с системной утилитой tar.exe, поддерживающей распаковку 7z. Сборка проверялась на Windows 11 x64. Установщик не подписан сертификатом Windows. [Контрольная сумма SHA-256](https://github.com/BellienSystem/Floria-Browser/releases/latest/download/SHA256SUMS.txt) опубликована рядом с выпуском.
 
-> **Переход с WebView2.** Для первого перехода с WebView2 запустите установщик вручную. Версия 1.0 использует отдельный профиль Gecko. Автоматического переноса старого профиля WebView2 нет. Если вы тестировали Floria Gecko, ваш профиль сохранится.
+> **Переход с WebView2.** Для первого перехода с WebView2 запустите установщик вручную. Версия 1.1 использует отдельный профиль Gecko. Автоматического переноса старого профиля WebView2 нет. Если вы тестировали Floria Gecko, ваш профиль сохранится.
 
 <a id="features"></a>
-Клиенты Gecko 1.2 увидят в настройках переходное обновление 1.3. После установки номер выпуска в браузере будет **1.0**.
+Клиенты Gecko 1.2 увидят в настройках переходное обновление 1.3. После установки номер выпуска в браузере будет **1.1**.
 
 ## Что умеет Floria
 
@@ -118,4 +131,4 @@ Floria получает сведения о выпусках из [Floria-Update
 
 ---
 
-Floria — независимый проект на базе Gecko. Выпуск 1.0 использует движок 162.0.1. Компоненты Mozilla распространяются на условиях [MPL 2.0](https://www.mozilla.org/MPL/2.0/). [Исходный код движка](https://archive.mozilla.org/pub/firefox/releases/162.0.1/source/) и сведения о лицензиях доступны также через страницу <code>about:license</code>.
+Floria — независимый проект на базе Gecko. Выпуск 1.1 использует движок 162.0.1. Компоненты Mozilla распространяются на условиях [MPL 2.0](https://www.mozilla.org/MPL/2.0/). [Исходный код движка](https://archive.mozilla.org/pub/firefox/releases/162.0.1/source/) и сведения о лицензиях доступны также через страницу <code>about:license</code>.
